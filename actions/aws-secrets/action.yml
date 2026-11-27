@@ -83,7 +83,13 @@ runs:
           )"
 
           if [[ "$TYPE" == "SecureString" ]]; then
-            echo "::add-mask::$VALUE"
+            # add-mask reads a single line, so register every line separately.
+            while IFS= read -r MASK_LINE || [[ -n "$MASK_LINE" ]]; do
+              MASK_LINE="${MASK_LINE%$'\r'}"
+              [[ -z "${MASK_LINE//[[:space:]]/}" ]] && continue
+              # The runner decodes %XX in command data.
+              echo "::add-mask::${MASK_LINE//'%'/%25}"
+            done <<< "$VALUE"
           fi
 
           DELIMITER="SSM_PARAMETER_$(openssl rand -hex 16)"
