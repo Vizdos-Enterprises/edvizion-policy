@@ -1,5 +1,5 @@
-name: EdVizion Conftest
-description: Run EdVizion OPA/Conftest policy checks
+name: Edvizion Conftest
+description: Run Edvizion OPA/Conftest policy checks
 
 inputs:
   checks:
